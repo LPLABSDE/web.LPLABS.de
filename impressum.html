@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum - LPLABS</title>
+<link rel="icon" type="image/png" href="Oily-APP-Icon.png">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+  line-height: 1.6;
+}
+header { margin-bottom: 40px; }
+.header-content {
+  max-width: 800px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; }
+.back-link {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+  color: #fff; padding: 8px 16px; border-radius: 8px;
+  text-decoration: none; font-size: 14px;
+}
+.back-link:hover { background: rgba(255,255,255,0.3); }
+.container {
+  max-width: 800px; margin: 0 auto;
+  background: rgba(255,255,255,0.95); border-radius: 20px; padding: 40px;
+  box-shadow: 0 8px 32px rgba(31,38,135,0.2);
+}
+h1 { font-size: 32px; margin-bottom: 30px; color: #1a1a1a; }
+h2 { font-size: 20px; margin: 25px 0 12px; color: #1a1a1a; font-weight: 600; }
+p { margin-bottom: 12px; color: #555; }
+@media (max-width: 600px) {
+  .container { padding: 25px; border-radius: 16px; }
+  h1 { font-size: 24px; }
+  .header-content { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="/" class="logo">LPLABS</a>
+    <a href="/" class="back-link">← Zurück zur Website</a>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Impressum</h1>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    Lovepreet Chandi<br>
+    LPLABS<br>
+    Mühlenstraße 4<br>
+    39307 Genthin<br>
+    Deutschland
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: <!--email_off--><a href="mailto:support@lplabs.de">support@lplabs.de</a><!--/email_off-->
+  </p>
+</main>
+
+</body>
+</html>

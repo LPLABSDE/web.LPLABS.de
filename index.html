@@ -299,7 +299,10 @@ Wir entwickeln smarte Lösungen, um den Überblick über Ihre Fahrzeuge zu behal
 <footer>
 <div class="footer-container">
 <p>&copy; 2026 LPLABS. All rights reserved.</p>
+<div style="display:flex;gap:1.2rem">
+<a href="/impressum.html" id="imprint-link">Impressum</a>
 <a href="/datenschutz.html" id="privacy-link" target="_blank">Datenschutzerklärung</a>
+</div>
 </div>
 </footer>
 
@@ -350,6 +353,7 @@ de: {
 nav_home: "Home",
 nav_apps: "Apps",
 privacy_policy: "Datenschutzerklärung",
+imprint: "Impressum",
 apps_title: "Unsere Apps",
 click_for_more: "Klicke für Details & Downloads",
 oily_tagline: "Unser smartes Wartungstagebuch\nBehalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.",
@@ -410,6 +414,7 @@ en: {
 nav_home: "Home",
 nav_apps: "Apps",
 privacy_policy: "Privacy Policy",
+imprint: "Legal Notice",
 apps_title: "Our Apps",
 click_for_more: "Click for details & downloads",
 oily_tagline: "Our smart maintenance log\nKeep a complete overview of your car maintenance records. Easily log oil changes, filter replacements, repairs, and upcoming vehicle inspections directly on your Android smartphone.",
@@ -480,6 +485,7 @@ const privacyLink = document.getElementById('privacy-link');
 privacyLink.href = currentLang === 'de' ? '/datenschutz.html' : '/privacy.html';
 
 const t = translations[currentLang];
+document.getElementById('imprint-link').innerText = t.imprint;
 document.getElementById('nav-home').innerText = t.nav_home;
 document.getElementById('nav-apps').innerText = t.nav_apps;
 privacyLink.innerText = t.privacy_policy;
