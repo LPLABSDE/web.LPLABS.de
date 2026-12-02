@@ -443,7 +443,7 @@ privacy_text: `
 btn_explore: "Unsere Apps entdecken",
 featuresTitle: "Hauptfunktionen",
 btnPlayStore: "Im Play Store herunterladen",
-btnComingSoon: "Bald im Play Store",
+btnComingSoon: "Im Play Store öffnen (nur Tester)",
 soon_badge: "Bald verfügbar"
 },
 en: {
@@ -511,7 +511,7 @@ privacy_text: `
 btn_explore: "Explore Our Apps",
 featuresTitle: "Features",
 btnPlayStore: "Download from Play Store",
-btnComingSoon: "Coming soon to Google Play",
+btnComingSoon: "Open in Play Store (testers only)",
 soon_badge: "Coming soon"
 }
 };
@@ -653,15 +653,8 @@ document.getElementById('modalAppIcon').src = appMeta[appName].icon;
 document.getElementById('modalAppIcon').alt = data.title + ' Icon';
 const storeLink = document.getElementById('playstoreLink');
 const t = translations[currentLang];
-if (appMeta[appName].comingSoon) {
-storeLink.removeAttribute('href');
-storeLink.classList.add('disabled');
-document.getElementById('btnPlayStore').innerText = t.btnComingSoon;
-} else {
 storeLink.href = appMeta[appName].link;
-storeLink.classList.remove('disabled');
-document.getElementById('btnPlayStore').innerText = t.btnPlayStore;
-}
+document.getElementById('btnPlayStore').innerText = appMeta[appName].comingSoon ? t.btnComingSoon : t.btnPlayStore;
 document.getElementById('modalAppSubtitle').innerText = data.subtitle;
 document.getElementById('modalAppDescription').innerText = data.description;
 
