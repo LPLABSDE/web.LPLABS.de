@@ -284,6 +284,17 @@ Wir entwickeln smarte Lösungen, um den Überblick über Ihre Fahrzeuge zu behal
 </div>
 </div>
 </div>
+<div class="app-card glass-card" onclick="openAppDetails('merge')">
+<div class="app-icon-wrapper">
+<img src="Merge-Garden-Icon.svg" alt="Merge Garden Icon" class="app-icon-img">
+</div>
+<div class="app-info">
+<h3>Merge Garden</h3>
+<p id="merge-tagline" class="app-tagline">Unser entspanntes Merge-Spiel
+<br>Kombiniere Samen, Blumen und Pflanzen zu immer schöneren Gewächsen und lass deinen eigenen Garten erblühen. Für Android.</p>
+</div>
+</div>
+</div>
 </section>
 
 <section id="page-privacy" class="page-section">
@@ -358,6 +369,7 @@ apps_title: "Unsere Apps",
 click_for_more: "Klicke für Details & Downloads",
 oily_tagline: "Unser smartes Wartungstagebuch\nBehalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.",
 clicky_tagline: "Unser Idle-Clicker-Spiel\nBaue deine eigene Autofabrik: Tippe, produziere Autoteile, schalte neue Produktionslinien frei und lass deine Fabrik auch offline weiterlaufen. Für Android.",
+merge_tagline: "Unser entspanntes Merge-Spiel\nKombiniere Samen, Blumen und Pflanzen zu immer schöneren Gewächsen und lass deinen eigenen Garten erblühen. Für Android.",
 oily_desc: "Behalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.",
 privacy_title: "Datenschutzerklärung",
 privacy_text: `
@@ -422,6 +434,7 @@ apps_title: "Our Apps",
 click_for_more: "Click for details & downloads",
 oily_tagline: "Our smart maintenance log\nKeep a complete overview of your car maintenance records. Easily log oil changes, filter replacements, repairs, and upcoming vehicle inspections directly on your Android smartphone.",
 clicky_tagline: "Our idle clicker game\nBuild your own car factory: tap, produce car parts, unlock new production lines and keep your factory running even while offline. For Android.",
+merge_tagline: "Our relaxing merge game\nCombine seeds, flowers and plants into ever more beautiful growths and let your own garden bloom. For Android.",
 oily_desc: "Keep a complete overview of your car maintenance records. Easily log oil changes, filter replacements, repairs, and upcoming vehicle inspections directly on your Android smartphone.",
 privacy_title: "Privacy Policy",
 privacy_text: `
@@ -500,6 +513,7 @@ document.getElementById('click-for-more').innerText = t.click_for_more;
 document.getElementById('oily-desc').innerText = t.oily_desc;
 document.getElementById('oily-tagline').innerHTML = t.oily_tagline.replace('\n', '<br>');
 document.getElementById('clicky-tagline').innerHTML = t.clicky_tagline.replace('\n', '<br>');
+document.getElementById('merge-tagline').innerHTML = t.merge_tagline.replace('\n', '<br>');
 document.getElementById('privacy-title').innerText = t.privacy_title;
 document.getElementById('privacy-text').innerHTML = `<p>${t.privacy_text}</p>`;
 document.getElementById('featuresTitle').innerText = t.featuresTitle;
@@ -530,9 +544,34 @@ function openAppDetails(appName) {
 const modal = document.getElementById('appModal');
 const appMeta = {
 oily: { icon: 'Oily-APP-Icon.png', link: 'https://play.google.com/store/apps/details?id=com.project.oily' },
-clicky: { icon: 'Clicky-Piston-Icon.png', link: 'https://play.google.com/store/apps/details?id=com.lplabs.autofactoryidle' }
+clicky: { icon: 'Clicky-Piston-Icon.png', link: 'https://play.google.com/store/apps/details?id=com.lplabs.autofactoryidle' },
+merge: { icon: 'Merge-Garden-Icon.svg', link: 'https://play.google.com/store/apps/details?id=com.lplabs.mergegarden' }
 };
 const appData = {
+merge: {
+de: {
+title: 'Merge Garden',
+subtitle: 'Merge-Spiel für Android',
+description: 'Lass deinen eigenen Garten erblühen! Ziehe zwei gleiche Pflanzen zusammen und verschmelze sie zu einer neuen, schöneren Stufe: aus Samen werden Sprösslinge, Blumen und prächtige Gewächse. Entdecke neue Pflanzen, erfülle Aufträge und gestalte deinen Garten in deinem Tempo.',
+features: [
+'Gleiche Pflanzen verschmelzen und aufwerten',
+'Viele Pflanzenstufen zum Entdecken',
+'Aufträge und Belohnungen',
+'Entspanntes Spielen ohne Zeitdruck'
+]
+},
+en: {
+title: 'Merge Garden',
+subtitle: 'Merge game for Android',
+description: 'Let your own garden bloom! Drag two identical plants together and merge them into a new, more beautiful stage: seeds turn into sprouts, flowers and magnificent plants. Discover new plants, complete orders and design your garden at your own pace.',
+features: [
+'Merge identical plants and level them up',
+'Many plant stages to discover',
+'Orders and rewards',
+'Relaxed play without time pressure'
+]
+}
+},
 clicky: {
 de: {
 title: 'Clicky Piston',
