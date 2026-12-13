@@ -2,197 +2,56 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Datenschutzerklärung - LPLABS</title>
-<link rel="icon" type="image/png" href="Oily-APP-Icon.png">
-<link href="/fonts/inter.css" rel="stylesheet">
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  padding: 20px;
-  color: #333;
-  line-height: 1.6;
-}
-
-.bg-orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.3;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.orb-1 {
-  width: 300px;
-  height: 300px;
-  background: #667eea;
-  top: -150px;
-  right: -150px;
-  animation: float 6s ease-in-out infinite;
-}
-
-.orb-2 {
-  width: 200px;
-  height: 200px;
-  background: #764ba2;
-  bottom: -100px;
-  left: -100px;
-  animation: float 8s ease-in-out infinite reverse;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(20px); }
-}
-
-header {
-  margin-bottom: 40px;
-}
-
-.header-content {
-  max-width: 800px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: 700;
-  color: white;
-  text-decoration: none;
-  transition: opacity 0.2s;
-}
-
-.logo:hover {
-  opacity: 0.8;
-}
-
-.back-link {
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 14px;
-  transition: all 0.3s;
-  cursor: pointer;
-}
-
-.back-link:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateX(-4px);
-}
-
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
-}
-
-h1 {
-  font-size: 32px;
-  margin-bottom: 30px;
-  color: #1a1a1a;
-}
-
-h2 {
-  font-size: 20px;
-  margin-top: 25px;
-  margin-bottom: 12px;
-  color: #1a1a1a;
-  font-weight: 600;
-}
-
-h3 {
-  font-size: 16px;
-  margin-top: 15px;
-  margin-bottom: 8px;
-  color: #333;
-}
-
-p {
-  margin-bottom: 12px;
-  text-align: justify;
-  color: #555;
-}
-
-ul {
-  margin-left: 20px;
-  margin-bottom: 12px;
-}
-
-li {
-  margin-bottom: 8px;
-  color: #555;
-}
-
-strong {
-  color: #1a1a1a;
-  font-weight: 600;
-}
-
-.last-updated {
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid #eee;
-  font-size: 13px;
-  color: #999;
-}
-
-@media (max-width: 600px) {
-  .container {
-    padding: 25px;
-    border-radius: 16px;
-  }
-
-  h1 {
-    font-size: 24px;
-  }
-
-  h2 {
-    font-size: 18px;
-  }
-
-  .header-content {
-    flex-direction: column;
-    gap: 15px;
-  }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Datenschutzerklärung – LPLABS</title>
+<meta name="description" content="Datenschutzerklärung von LPLABS für die Website lplabs.de und die Android-Apps.">
+<link rel="canonical" href="https://lplabs.de/datenschutz.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LPLABS">
+<meta property="og:title" content="Datenschutzerklärung – LPLABS">
+<meta property="og:description" content="Datenschutzerklärung von LPLABS für die Website lplabs.de und die Android-Apps.">
+<meta property="og:url" content="https://lplabs.de/datenschutz.html">
+<meta property="og:image" content="https://lplabs.de/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/inter.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+try{if(sessionStorage.getItem('lp-intro'))d.classList.add('no-intro');var l=localStorage.getItem('lp-lang');
+if(l==='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},1500)}}catch(e){}})();
+</script>
+<style>.i18n-wait body{visibility:hidden}</style>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/main.js"></script>
 </head>
-<body>
-
-<div class="bg-orb orb-1"></div>
-<div class="bg-orb orb-2"></div>
-
-<header>
-<div class="header-content">
-<a href="/" class="logo">LPLABS</a>
-<a href="/" class="back-link">← Zurück zur Website</a>
-</div>
+<body class="legal-page" data-legal="datenschutz.html">
+<a class="skip" href="#main"><span data-i18n="a11y.skip">Zum Inhalt springen</span></a>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div><div class="cursor-dot" aria-hidden="true"></div>
+<header class="nav solid" id="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="./" aria-label="LPLABS Startseite">LPLABS<small>.de</small></a>
+    <nav class="nav-links" aria-label="Hauptnavigation"><span class="nav-pill" aria-hidden="true"></span><a class="nav-link" href="./#apps" data-nav="apps"><span data-i18n="nav.apps">Apps</span></a><a class="nav-link" href="./#studio" data-nav="studio"><span data-i18n="nav.studio">Studio</span></a><a class="nav-link" href="./#roadmap" data-nav="roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a><a class="nav-link" href="./#kontakt" data-nav="kontakt"><span data-i18n="nav.kontakt">Kontakt</span></a></nav>
+    <div class="nav-right"><div class="lang" data-lang="de" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div><button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></div>
+  </div>
 </header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="./#apps" style="--i:0" data-close-menu><small>01</small><span data-i18n="nav.apps">Apps</span></a><a href="./#studio" style="--i:1" data-close-menu><small>02</small><span data-i18n="nav.studio">Studio</span></a><a href="./#roadmap" style="--i:2" data-close-menu><small>03</small><span data-i18n="nav.roadmap">Roadmap</span></a><a href="./#kontakt" style="--i:3" data-close-menu><small>04</small><span data-i18n="nav.kontakt">Kontakt</span></a>
+  <div class="mm-foot"><div class="lang" data-lang="de" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div><a href="mailto:support@lplabs.de" style="--i:5">support@lplabs.de</a></div>
+</div>
 
-<div class="container">
-<h1>Datenschutzerklärung</h1>
-
+<main id="main" class="legal">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><a class="back" href="./" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="legal.back">Zurück zur Website</span></a><a class="btn btn-sm" href="privacy.html" style="margin-left:auto">English version<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <h1 data-reveal>Datenschutzerklärung</h1>
+    <div class="legal-body" data-reveal style="--i:1">
 <h2>1. Verantwortlicher</h2>
 <p>Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:</p>
 <p>
@@ -279,7 +138,31 @@ E-Mail: support@LPLABS.de
 <div class="last-updated">
 <strong>Stand:</strong> Dezember 2026
 </div>
-</div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="wordmark" href="./">LPLABS<small>.de</small></a>
+        <p data-i18n="foot.claim">Indie App-Studio für Android. Apps &amp; Games mit Liebe zum Detail – gebaut in Genthin.</p>
+      </div>
+      <div><h4><span data-i18n="foot.apps">Apps</span></h4><ul><li><a href="apps/oily.html">AutoTracker &amp; Serviceheft-Oily</a></li><li><a href="apps/clicky-piston.html">Clicky Piston</a></li><li><a href="apps/merge-garden.html">Merge Garden</a></li></ul></div>
+      <div><h4><span data-i18n="foot.studio">Studio</span></h4><ul>
+        <li><a href="./#studio"><span data-i18n="nav.studio">Studio</span></a></li>
+        <li><a href="./#roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a></li>
+        <li><a href="./#kontakt"><span data-i18n="nav.kontakt">Kontakt</span></a></li>
+        <li><a href="mailto:support@lplabs.de">support@lplabs.de</a></li></ul></div>
+      <div><h4><span data-i18n="foot.legal">Rechtliches</span></h4><ul>
+        <li><a href="impressum.html"><span data-i18n="foot.imprint">Impressum</span></a></li>
+        <li><a href="datenschutz.html" data-privacy-link><span data-i18n="foot.privacy">Datenschutzerklärung</span></a></li></ul></div>
+    </div>
+    <div class="footer-mega" aria-hidden="true"><span>L</span><span>P</span><span>L</span><span>A</span><span>B</span><span>S</span></div>
+    <div class="footer-bottom"><span>&copy; 2026 LPLABS. All rights reserved.</span><span class="mono">MADE WITH ♥ IN GENTHIN · DE</span></div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span class="toast-text"></span></div>
 
 </body>
 </html>

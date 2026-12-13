@@ -2,699 +2,215 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LPLABS Apps</title>
-<link rel="icon" type="image/png" href="Oily-APP-Icon.png">
-<link rel="apple-touch-icon" href="Oily-APP-Icon.png">
-<link rel="stylesheet" href="style.css">
-<link href="/fonts/inter.css" rel="stylesheet">
-<style>
-/* Modal Styles */
-.modal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-.modal.active {
-  display: flex;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.modal-content {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
-  padding: 40px;
-  max-width: 500px;
-  width: 90%;
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
-  animation: slideUp 0.3s ease-out;
-  position: relative;
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.modal-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: none;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-  color: #333;
-  transition: color 0.2s;
-}
-
-.modal-close:hover {
-  color: #666;
-}
-
-.app-details-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 30px;
-  gap: 20px;
-}
-
-.app-details-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 20px;
-  object-fit: cover;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.app-details-title {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-
-.app-details-subtitle {
-  margin: 5px 0 0 0;
-  font-size: 14px;
-  color: #666;
-}
-
-.app-details-description {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #333;
-  margin-bottom: 30px;
-  text-align: justify;
-}
-
-.app-download-section {
-  display: flex;
-  gap: 15px;
-  flex-direction: column;
-}
-
-.download-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 24px;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  color: white;
-}
-
-.download-btn.playstore {
-  background: linear-gradient(135deg, #1f71b8 0%, #0d47a1 100%);
-  box-shadow: 0 4px 15px rgba(31, 113, 184, 0.3);
-}
-
-.download-btn.playstore:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(31, 113, 184, 0.4);
-}
-
-.download-btn.playstore:active {
-  transform: translateY(0);
-}
-
-.download-btn.disabled {
-background: #9aa3ad;
-box-shadow: none;
-cursor: default;
-pointer-events: none;
-}
-
-.soon-badge {
-display: table;
-margin: 6px 0 2px;
-padding: 2px 8px;
-border-radius: 999px;
-font-size: 11px;
-font-weight: 600;
-vertical-align: middle;
-color: #fff;
-background: linear-gradient(135deg, #43a047, #2e7d32);
-}
-
-.playstore-icon {
-  width: 20px;
-  height: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.app-features {
-  margin-top: 30px;
-  padding-top: 30px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.app-features h4 {
-  margin: 0 0 15px 0;
-  font-size: 14px;
-  text-transform: uppercase;
-  color: #666;
-  letter-spacing: 1px;
-}
-
-.features-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.features-list li {
-  padding: 8px 0;
-  font-size: 14px;
-  color: #555;
-  display: flex;
-  gap: 10px;
-}
-
-.features-list li:before {
-  content: "✓";
-  color: #4CAF50;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-  .modal-content {
-    padding: 30px 20px;
-    border-radius: 16px;
-  }
-
-  .app-details-icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 16px;
-  }
-
-  .app-details-title {
-    font-size: 24px;
-  }
-
-  .app-details-description {
-    font-size: 14px;
-  }
-
-  .download-btn {
-    padding: 12px 20px;
-    font-size: 14px;
-  }
-}
-</style>
-</head>
-<body>
-
-<div class="bg-orb orb-1"></div>
-<div class="bg-orb orb-2"></div>
-
-<header>
-<div class="nav-container">
-<div class="logo-wrapper">
-<a href="#" id="brand-logo" onclick="showPage('home')">LPLABS</a>
-</div>
-<nav class="nav-links">
-<button id="nav-home" class="nav-btn active" onclick="showPage('home')">Home</button>
-<button id="nav-apps" class="nav-btn" onclick="showPage('apps')">Apps</button>
-<button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">EN</button>
-</nav>
-</div>
-</header>
-
-<main class="main-content">
-
-<section id="page-home" class="page-section active">
-<div class="hero-card glass-card">
-<div class="app-banner-container">
-<img src="LPLABS-Logo.png" alt="LPLABS" class="app-banner-img">
-</div>
-<div class="hero-content">
-<h1 id="home-title">Willkommen bei LPLABS</h1>
-<p id="oily-desc" class="hero-desc">
-Wir entwickeln smarte Lösungen, um den Überblick über Ihre Fahrzeuge zu behalten. Strukturierte Daten und rechtzeitige Erinnerungen sorgen für eine längere Lebensdauer Ihrer Maschinen. Klicken Sie im Menü auf Apps, um unsere Anwendungen zu sehen.
-</p>
-<div class="action-buttons">
-<button class="cta-btn primary" onclick="showPage('apps')" id="btn-explore">Unsere Apps entdecken</button>
-</div>
-</div>
-</div>
-</section>
-
-<section id="page-apps" class="page-section">
-<h2 id="apps-title" class="section-title">Unsere Apps</h2>
-<p id="click-for-more" class="section-subtitle">Klicke für Details & Downloads</p>
-
-<div class="apps-grid">
-<div class="app-card glass-card" onclick="openAppDetails('oily')">
-<div class="app-icon-wrapper">
-<img src="Oily-APP-Icon.png" alt="AutoTracker &amp; Serviceheft-Oily Icon" class="app-icon-img">
-</div>
-<div class="app-info">
-<h3>AutoTracker &amp; Serviceheft-Oily</h3>
-<p id="oily-tagline" class="app-tagline">Unser smartes Wartungstagebuch
-<br>Behalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.</p>
-</div>
-</div>
-
-<div class="app-card glass-card" onclick="openAppDetails('clicky')">
-<div class="app-icon-wrapper">
-<img src="Clicky-Piston-Icon.png" alt="Clicky Piston Icon" class="app-icon-img">
-</div>
-<div class="app-info">
-<h3>Clicky Piston <span class="soon-badge">Bald verfügbar</span></h3>
-<p id="clicky-tagline" class="app-tagline">Unser Idle-Clicker-Spiel
-<br>Baue deine eigene Autofabrik: Tippe, produziere Autoteile, schalte neue Produktionslinien frei und lass deine Fabrik auch offline weiterlaufen. Für Android.</p>
-</div>
-</div>
-
-<div class="app-card glass-card" onclick="openAppDetails('merge')">
-<div class="app-icon-wrapper">
-<img src="Merge-Garden-Icon.png" alt="Merge Garden Icon" class="app-icon-img">
-</div>
-<div class="app-info">
-<h3>Merge Garden <span class="soon-badge">Bald verfügbar</span></h3>
-<p id="merge-tagline" class="app-tagline">Unser Merge-Spiel
-<br>Merge Pflanzen &amp; Blüten, bediene schräge Kunden und bau deinen Laden aus! Lass aus kleinen Samen prächtige Blumen wachsen und mach aus deinem Blumenladen ein echtes Pflanzenparadies. Für Android.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="page-privacy" class="page-section">
-<div class="glass-card privacy-card">
-<h2 id="privacy-title">Datenschutzerklärung</h2>
-<div id="privacy-text" class="privacy-body">
-</div>
-</div>
-</section>
-
-</main>
-
-<footer>
-<div class="footer-container">
-<p>&copy; 2026 LPLABS. All rights reserved.</p>
-<div style="display:flex;gap:1.2rem">
-<a href="/impressum.html" id="imprint-link">Impressum</a>
-<a href="/datenschutz.html" id="privacy-link" target="_blank">Datenschutzerklärung</a>
-</div>
-</div>
-</footer>
-
-<!-- App Details Modal -->
-<div id="appModal" class="modal">
-<div class="modal-content">
-<button class="modal-close" onclick="closeAppDetails()">&times;</button>
-<div class="app-details-header">
-<img id="modalAppIcon" src="Oily-APP-Icon.png" alt="App Icon" class="app-details-icon">
-<div>
-<h2 id="modalAppTitle" class="app-details-title">AutoTracker &amp; Serviceheft-Oily</h2>
-<p id="modalAppSubtitle" class="app-details-subtitle">Wartungstagebuch für Android</p>
-</div>
-</div>
-
-<p id="modalAppDescription" class="app-details-description">
-Behalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.
-</p>
-
-<div class="app-features">
-<h4 id="featuresTitle">Hauptfunktionen</h4>
-<ul class="features-list" id="featuresList">
-<li id="feature1">Wartungseinträge einfach protokollieren</li>
-<li id="feature2">Automatische Erinnerungen für Wartungen</li>
-<li id="feature3">Übersicht aller Fahrzeuge</li>
-<li id="feature4">TÜV-Termine im Blick</li>
-</ul>
-</div>
-
-<div class="app-download-section">
-<a id="playstoreLink" href="https://play.google.com/store/apps/details?id=com.project.oily" target="_blank" class="download-btn playstore">
-<span class="playstore-icon">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-<path d="M3 13.5v8.88c0 .84.356 1.78 1.172 2.502C5.09 25.75 6.333 26.5 7.5 26.5h9c1.166 0 2.41-.75 3.328-1.61 1.147-1.052 1.172-2.663 1.172-2.502v-8.88M3 13.5L10.9 5.45c.9-.9 2.4-.9 3.3 0l7.9 8.05"/>
-<path d="M3.22 2.22C2.33 3.11 2 4.35 2 5.5v8c0 1.15.33 2.39 1.22 3.28"/>
-</svg>
-</span>
-<span id="btnPlayStore">Im Play Store herunterladen</span>
-</a>
-</div>
-</div>
-</div>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-i18n="meta.home.title">LPLABS – Android Apps &amp; Games aus dem Labor</title>
+<meta name="description" content="LPLABS ist ein Indie App-Studio für Android: AutoTracker &amp; Serviceheft-Oily, Clicky Piston und Merge Garden." data-i18n-attr="content:meta.home.desc">
+<link rel="canonical" href="https://lplabs.de/">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LPLABS">
+<meta property="og:title" content="LPLABS – Android Apps &amp; Games aus dem Labor">
+<meta property="og:description" content="LPLABS ist ein Indie App-Studio für Android: AutoTracker &amp; Serviceheft-Oily, Clicky Piston und Merge Garden.">
+<meta property="og:url" content="https://lplabs.de/">
+<meta property="og:image" content="https://lplabs.de/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/inter.css">
+<link rel="stylesheet" href="assets/css/main.css">
 <script>
-// Sprach-Übersetzungen
-const translations = {
-de: {
-nav_home: "Home",
-nav_apps: "Apps",
-privacy_policy: "Datenschutzerklärung",
-imprint: "Impressum",
-apps_title: "Unsere Apps",
-click_for_more: "Klicke für Details & Downloads",
-oily_tagline: "Unser smartes Wartungstagebuch\nBehalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.",
-clicky_tagline: "Unser Idle-Clicker-Spiel\nBaue deine eigene Autofabrik: Tippe, produziere Autoteile, schalte neue Produktionslinien frei und lass deine Fabrik auch offline weiterlaufen. Für Android.",
-merge_tagline: "Unser Merge-Spiel\nMerge Pflanzen & Blüten, bediene schräge Kunden und bau deinen Laden aus! Lass aus kleinen Samen prächtige Blumen wachsen und mach aus deinem Blumenladen ein echtes Pflanzenparadies. Für Android.",
-oily_desc: "Behalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.",
-privacy_title: "Datenschutzerklärung",
-privacy_text: `
-<strong>Datenschutzerklärung</strong>
-<br><br><strong>1. Verantwortlicher</strong>
-<br>Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:
-<br>Lovepreet Chandi
-<br>Mühlenstraße 4
-<br>39307 Genthin
-<br>E-Mail: support@LPLABS.de
-<br><br><strong>2. Erhebung und Verarbeitung personenbezogener Daten</strong>
-<br>Beim Besuch dieser Website werden automatisch Informationen erfasst, die dein Browser an den Server übermittelt. Dazu gehören insbesondere:
-<br>- IP-Adresse
-<br>- Datum und Uhrzeit des Zugriffs
-<br>- Browsertyp und Browserversion
-<br>- verwendetes Betriebssystem
-<br>- aufgerufene Seiten
-<br>- Referrer-URL (zuvor besuchte Seite)
-<br><br>Diese Daten werden verarbeitet, um den sicheren und störungsfreien Betrieb der Website zu gewährleisten. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).
-<br><br><strong>3. Kontaktaufnahme</strong>
-<br>Wenn du uns per E-Mail oder über ein Kontaktformular kontaktierst, werden die von dir übermittelten personenbezogenen Daten ausschließlich zur Bearbeitung deiner Anfrage verarbeitet. Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage der Vertragsanbahnung oder Vertragserfüllung dient, andernfalls auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.
-<br><br>Unser E-Mail-Postfach wird von der IONOS SE (Elgendorfer Straße 57, 56410 Montabaur) bereitgestellt. E-Mails an uns werden dort einschließlich der Verbindungsdaten verarbeitet und gespeichert.
-<br><br><strong>4. Cookies</strong>
-<br>Diese Website kann Cookies verwenden, um die Nutzung bestimmter Funktionen zu ermöglichen und die Benutzerfreundlichkeit zu verbessern. Soweit technisch nicht erforderliche Cookies eingesetzt werden, erfolgt dies ausschließlich nach deiner Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Du kannst Cookies jederzeit über die Einstellungen deines Browsers löschen oder deaktivieren.
-<br><br><strong>5. Analyse-Tools</strong>
-<br>Auf dieser Website setzen wir keine Analyse-Skripte oder Tracking-Tools ein.
-<br><br><strong>6. Weitergabe personenbezogener Daten</strong>
-<br>Eine Weitergabe personenbezogener Daten erfolgt nur, wenn:
-<br>- dies gesetzlich vorgeschrieben ist,
-<br>- dies zur Vertragserfüllung erforderlich ist oder
-<br>- externe Dienstleister (z. B. Hosting-Anbieter oder andere technische Dienstleister) im Rahmen einer Auftragsverarbeitung eingebunden sind.
-<br><br><strong>7. Speicherdauer</strong>
-<br>Personenbezogene Daten werden nur so lange gespeichert, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.
-<br><br><strong>8. Rechte betroffener Personen</strong>
-<br>Du hast jederzeit das Recht auf:
-<br>- Auskunft über die gespeicherten personenbezogenen Daten,
-<br>- Berichtigung unrichtiger Daten,
-<br>- Löschung deiner Daten,
-<br>- Einschränkung der Verarbeitung,
-<br>- Datenübertragbarkeit,
-<br>- Widerspruch gegen die Verarbeitung sowie
-<br>- Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft.
-<br><br>Außerdem hast du das Recht, dich bei einer zuständigen Datenschutzaufsichtsbehörde über die Verarbeitung deiner personenbezogenen Daten zu beschweren.
-<br><br><strong>9. Hosting und Content Delivery</strong>
-<br>Diese Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf protokolliert und speichert GitHub die IP-Adresse zu Sicherheitszwecken.
-<br><br>Zur Auslieferung und Absicherung nutzen wir Cloudflare (Cloudflare, Inc., USA). Sämtliche Anfragen laufen über Server von Cloudflare, dabei werden insbesondere IP-Adresse und Verbindungsdaten verarbeitet. Dafür können technisch erforderliche Cookies gesetzt werden.
-<br><br>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sichere und zuverlässige Bereitstellung der Website). Dabei werden Daten in die USA übermittelt. GitHub und Cloudflare sind nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert und verwenden außerdem die Standardvertragsklauseln der EU-Kommission.
-<br><br><strong>10. SSL-/TLS-Verschlüsselung</strong>
-<br>Diese Website nutzt eine SSL-/TLS-Verschlüsselung, um die Übertragung vertraulicher Inhalte zu schützen. Eine verschlüsselte Verbindung erkennst du unter anderem daran, dass die Adresszeile deines Browsers mit „https://" beginnt und ein Schloss-Symbol angezeigt wird.
-<br><br><strong>Stand:</strong> November 2026
-`,
-btn_explore: "Unsere Apps entdecken",
-featuresTitle: "Hauptfunktionen",
-btnPlayStore: "Im Play Store herunterladen",
-btnComingSoon: "Im Play Store öffnen (nur Tester)",
-soon_badge: "Bald verfügbar"
-},
-en: {
-nav_home: "Home",
-nav_apps: "Apps",
-privacy_policy: "Privacy Policy",
-imprint: "Legal Notice",
-apps_title: "Our Apps",
-click_for_more: "Click for details & downloads",
-oily_tagline: "Our smart maintenance log\nKeep a complete overview of your car maintenance records. Easily log oil changes, filter replacements, repairs, and upcoming vehicle inspections directly on your Android smartphone.",
-clicky_tagline: "Our idle clicker game\nBuild your own car factory: tap, produce car parts, unlock new production lines and keep your factory running even while offline. For Android.",
-merge_tagline: "Our merge game\nMerge plants & blossoms, serve quirky customers and expand your shop! Grow tiny seeds into gorgeous flowers and turn your flower shop into a true plant paradise. For Android.",
-oily_desc: "Keep a complete overview of your car maintenance records. Easily log oil changes, filter replacements, repairs, and upcoming vehicle inspections directly on your Android smartphone.",
-privacy_title: "Privacy Policy",
-privacy_text: `
-<strong>Privacy Policy</strong>
-<br><br><strong>1. Controller</strong>
-<br>The controller responsible for processing personal data on this website is:
-<br>Lovepreet Chandi
-<br>Mühlenstraße 4
-<br>39307 Genthin
-<br>Germany
-<br>Email: support@LPLABS.de
-<br><br><strong>2. Collection and Processing of Personal Data</strong>
-<br>When you visit this website, information transmitted by your browser is automatically collected. This includes in particular:
-<br>- IP address
-<br>- Date and time of access
-<br>- Browser type and version
-<br>- Operating system used
-<br>- Pages visited
-<br>- Referrer URL (previously visited page)
-<br><br>This data is processed to ensure the secure and reliable operation of the website. The legal basis for processing is Article 6(1)(f) GDPR (legitimate interest).
-<br><br><strong>3. Contacting Us</strong>
-<br>If you contact us by email or via a contact form, the personal data you provide will be processed solely for the purpose of handling your request. Processing is based on Article 6(1)(b) GDPR if your request relates to the initiation or performance of a contract; otherwise, it is based on Article 6(1)(f) GDPR.
-<br><br>Our email mailbox is provided by IONOS SE (Elgendorfer Straße 57, 56410 Montabaur, Germany). Emails sent to us, including connection data, are processed and stored there.
-<br><br><strong>4. Cookies</strong>
-<br>This website may use cookies to enable certain functions and improve user experience. Where cookies are not technically necessary, they will only be used with your consent in accordance with Article 6(1)(a) GDPR. You can delete or disable cookies at any time via your browser settings.
-<br><br><strong>5. Analytics Tools</strong>
-<br>We do not use any analytics scripts or tracking tools on this website.
-<br><br><strong>6. Disclosure of Personal Data</strong>
-<br>Personal data will only be disclosed if:
-<br>- required by law,
-<br>- necessary for the performance of a contract, or
-<br>- external service providers (e.g. hosting providers or other technical service providers) are engaged as data processors.
-<br><br><strong>7. Data Retention</strong>
-<br>Personal data is stored only for as long as necessary for the respective purposes or as required by statutory retention obligations.
-<br><br><strong>8. Your Rights</strong>
-<br>You have the right at any time to:
-<br>- obtain information about your stored personal data,
-<br>- request correction of inaccurate data,
-<br>- request deletion of your data,
-<br>- request restriction of processing,
-<br>- request data portability,
-<br>- object to processing, and
-<br>- withdraw any consent you have given with effect for the future.
-<br><br>You also have the right to lodge a complaint with the competent data protection supervisory authority regarding the processing of your personal data.
-<br><br><strong>9. Hosting and Content Delivery</strong>
-<br>This website is provided via GitHub Pages (GitHub, Inc., USA). When you visit the website, GitHub logs and stores your IP address for security purposes.
-<br><br>We use Cloudflare (Cloudflare, Inc., USA) to deliver and protect the website. All requests pass through Cloudflare servers, where in particular your IP address and connection data are processed. Technically necessary cookies may be set for this purpose.
-<br><br>The legal basis is Article 6(1)(f) GDPR (secure and reliable provision of the website). In this context, data is transferred to the USA. According to their own statements, GitHub and Cloudflare are certified under the EU-U.S. Data Privacy Framework and also use the European Commission's Standard Contractual Clauses.
-<br><br><strong>10. SSL/TLS Encryption</strong>
-<br>This website uses SSL/TLS encryption to protect the transmission of confidential content. You can recognize an encrypted connection by the fact that your browser's address bar begins with "https://" and displays a padlock icon.
-<br><br><strong>Last updated:</strong> November 2026
-`,
-btn_explore: "Explore Our Apps",
-featuresTitle: "Features",
-btnPlayStore: "Download from Play Store",
-btnComingSoon: "Open in Play Store (testers only)",
-soon_badge: "Coming soon"
-}
-};
-
-let currentLang = 'de';
-
-function toggleLanguage() {
-currentLang = (currentLang === 'de') ? 'en' : 'de';
-document.getElementById('lang-toggle').innerText = currentLang === 'de' ? 'EN' : 'DE';
-
-// Privacy-Link dynamisch setzen
-const privacyLink = document.getElementById('privacy-link');
-privacyLink.href = currentLang === 'de' ? '/datenschutz.html' : '/privacy.html';
-
-const t = translations[currentLang];
-document.getElementById('imprint-link').innerText = t.imprint;
-document.getElementById('nav-home').innerText = t.nav_home;
-document.getElementById('nav-apps').innerText = t.nav_apps;
-privacyLink.innerText = t.privacy_policy;
-document.getElementById('apps-title').innerText = t.apps_title;
-document.getElementById('click-for-more').innerText = t.click_for_more;
-document.getElementById('oily-desc').innerText = t.oily_desc;
-document.getElementById('oily-tagline').innerHTML = t.oily_tagline.replace('\n', '<br>');
-document.getElementById('clicky-tagline').innerHTML = t.clicky_tagline.replace('\n', '<br>');
-document.querySelectorAll('.soon-badge').forEach(b => b.innerText = t.soon_badge);
-document.getElementById('merge-tagline').innerHTML = t.merge_tagline.replace('\n', '<br>');
-document.getElementById('privacy-title').innerText = t.privacy_title;
-document.getElementById('privacy-text').innerHTML = `<p>${t.privacy_text}</p>`;
-document.getElementById('featuresTitle').innerText = t.featuresTitle;
-document.getElementById('btnPlayStore').innerText = t.btnPlayStore;
-if(document.getElementById('btn-explore')) {
-document.getElementById('btn-explore').innerText = t.btn_explore;
-}
-}
-
-function showPage(pageId) {
-document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-
-const target = document.getElementById('page-' + pageId);
-if (target) {
-target.classList.add('active');
-}
-
-const navBtn = document.getElementById('nav-' + pageId);
-if (navBtn) {
-navBtn.classList.add('active');
-}
-
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function openAppDetails(appName) {
-const modal = document.getElementById('appModal');
-const appMeta = {
-oily: { icon: 'Oily-APP-Icon.png', link: 'https://play.google.com/store/apps/details?id=com.project.oily' },
-clicky: { icon: 'Clicky-Piston-Icon.png', link: 'https://play.google.com/store/apps/details?id=com.lplabs.autofactoryidle', comingSoon: true },
-merge: { icon: 'Merge-Garden-Icon.png', link: 'https://play.google.com/store/apps/details?id=de.lplabs.mergegarden', comingSoon: true }
-};
-const appData = {
-merge: {
-de: {
-title: 'Merge Garden',
-subtitle: 'Merge-Spiel für Android',
-description: 'Merge Pflanzen & Blüten, bediene schräge Kunden und bau deinen Laden aus! Ziehe zwei gleiche Pflanzen zusammen und lass aus kleinen Samen prächtige Blumen wachsen. Erfülle die Wünsche deiner Kundschaft, verdiene Münzen und mach aus deinem kleinen Blumenladen ein echtes Pflanzenparadies.',
-features: [
-'Pflanzen und Blüten mergen',
-'Schräge Kunden mit eigenen Wünschen',
-'Laden Stück für Stück ausbauen',
-'Kurze Runden für zwischendurch'
-]
-},
-en: {
-title: 'Merge Garden',
-subtitle: 'Merge game for Android',
-description: 'Merge plants & blossoms, serve quirky customers and expand your shop! Drag two identical plants together and watch tiny seeds grow into gorgeous flowers. Fulfil your customers\' wishes, earn coins and turn your little flower shop into a true plant paradise.',
-features: [
-'Merge plants and blossoms',
-'Quirky customers with their own wishes',
-'Expand your shop step by step',
-'Quick sessions for on the go'
-]
-}
-},
-clicky: {
-de: {
-title: 'Clicky Piston',
-subtitle: 'Idle-Clicker-Spiel für Android',
-description: 'Baue deine eigene Autofabrik! Tippe auf die Förderbänder, produziere Autoteile und baue daraus ganze Autos. Schalte neue Produktionslinien frei, stelle Roboterarme ein und verbessere deine Fabrik mit Forschung und Patenten. Dein Fortschritt läuft auch offline weiter. Mit Erfolgen, Ranglisten und Cloud-Speicherstand über Google Play Spiele.',
-features: [
-'Tippen, produzieren und Autos bauen',
-'Sechs Produktionslinien mit Roboterarmen',
-'Forschung, Patente und Erfolge',
-'Offline-Fortschritt und Cloud-Speicherstand'
-]
-},
-en: {
-title: 'Clicky Piston',
-subtitle: 'Idle clicker game for Android',
-description: 'Build your own car factory! Tap the conveyor belts, produce car parts and turn them into complete cars. Unlock new production lines, hire robot arms and improve your factory with research and patents. Your progress keeps running while you are offline. With achievements, leaderboards and cloud saves through Google Play Games.',
-features: [
-'Tap, produce and build cars',
-'Six production lines with robot arms',
-'Research, patents and achievements',
-'Offline progress and cloud save'
-]
-}
-},
-oily: {
-de: {
-title: 'AutoTracker & Serviceheft-Oily',
-subtitle: 'Wartungstagebuch für Android',
-description: 'Behalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone. Mit automatischen Erinnerungen und einer übersichtlichen Statistik immer alles im Griff.',
-features: [
-'Wartungseinträge einfach protokollieren',
-'Automatische Erinnerungen für Wartungen',
-'Übersicht aller Fahrzeuge',
-'TÜV-Termine im Blick'
-]
-},
-en: {
-title: 'AutoTracker & Serviceheft-Oily',
-subtitle: 'Maintenance Log for Android',
-description: 'Keep a complete overview of your car maintenance records. Easily log oil changes, filter replacements, repairs, and upcoming vehicle inspections directly on your Android smartphone. With automatic reminders and clear statistics, always stay on top of it all.',
-features: [
-'Easily log maintenance entries',
-'Automatic maintenance reminders',
-'Overview of all vehicles',
-'TÜV dates at a glance'
-]
-}
-}
-};
-
-const data = appData[appName][currentLang];
-
-document.getElementById('modalAppTitle').innerText = data.title;
-document.getElementById('modalAppIcon').src = appMeta[appName].icon;
-document.getElementById('modalAppIcon').alt = data.title + ' Icon';
-const storeLink = document.getElementById('playstoreLink');
-const t = translations[currentLang];
-storeLink.href = appMeta[appName].link;
-document.getElementById('btnPlayStore').innerText = appMeta[appName].comingSoon ? t.btnComingSoon : t.btnPlayStore;
-document.getElementById('modalAppSubtitle').innerText = data.subtitle;
-document.getElementById('modalAppDescription').innerText = data.description;
-
-const featuresList = document.getElementById('featuresList');
-featuresList.innerHTML = '';
-data.features.forEach(feature => {
-const li = document.createElement('li');
-li.innerText = feature;
-featuresList.appendChild(li);
-});
-
-modal.classList.add('active');
-document.body.style.overflow = 'hidden';
-}
-
-function closeAppDetails() {
-const modal = document.getElementById('appModal');
-modal.classList.remove('active');
-document.body.style.overflow = 'auto';
-}
-
-// Close modal when clicking outside
-document.getElementById('appModal').addEventListener('click', function(e) {
-if(e.target === this) {
-closeAppDetails();
-}
-});
-
-// Close modal on Escape key
-document.addEventListener('keydown', function(e) {
-if(e.key === 'Escape') {
-closeAppDetails();
-}
-});
-
-// Initialize privacy content on load
-document.addEventListener('DOMContentLoaded', function() {
-toggleLanguage();
-});
+(function(){var d=document.documentElement;d.classList.add('js');
+try{if(sessionStorage.getItem('lp-intro'))d.classList.add('no-intro');var l=localStorage.getItem('lp-lang');
+if(l==='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},1500)}}catch(e){}})();
 </script>
+<style>.i18n-wait body{visibility:hidden}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "LPLABS", "url": "https://lplabs.de/", "logo": "https://lplabs.de/assets/img/apple-touch-icon.png", "email": "support@lplabs.de", "address": {"@type": "PostalAddress", "addressLocality": "Genthin", "postalCode": "39307", "addressCountry": "DE"}}</script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/main.js"></script>
+</head>
+<body class="home">
+<div class="intro" aria-hidden="true"><div class="intro-inner"><svg class="intro-gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg><div class="intro-word"><span style="--i:0">L</span><span style="--i:1">P</span><span style="--i:2">L</span><span style="--i:3">A</span><span style="--i:4">B</span><span style="--i:5">S</span></div><div class="intro-bar"><i></i></div></div></div>
+<a class="skip" href="#main"><span data-i18n="a11y.skip">Zum Inhalt springen</span></a>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div><div class="cursor-dot" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="./" aria-label="LPLABS Startseite">LPLABS<small>.de</small></a>
+    <nav class="nav-links" aria-label="Hauptnavigation"><span class="nav-pill" aria-hidden="true"></span><a class="nav-link" href="#apps" data-nav="apps"><span data-i18n="nav.apps">Apps</span></a><a class="nav-link" href="#studio" data-nav="studio"><span data-i18n="nav.studio">Studio</span></a><a class="nav-link" href="#roadmap" data-nav="roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a><a class="nav-link" href="#kontakt" data-nav="kontakt"><span data-i18n="nav.kontakt">Kontakt</span></a></nav>
+    <div class="nav-right"><div class="lang" data-lang="de" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div><button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="#apps" style="--i:0" data-close-menu><small>01</small><span data-i18n="nav.apps">Apps</span></a><a href="#studio" style="--i:1" data-close-menu><small>02</small><span data-i18n="nav.studio">Studio</span></a><a href="#roadmap" style="--i:2" data-close-menu><small>03</small><span data-i18n="nav.roadmap">Roadmap</span></a><a href="#kontakt" style="--i:3" data-close-menu><small>04</small><span data-i18n="nav.kontakt">Kontakt</span></a>
+  <div class="mm-foot"><div class="lang" data-lang="de" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div><a href="mailto:support@lplabs.de" style="--i:5">support@lplabs.de</a></div>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true">
+  <svg viewBox="0 0 600 460"><g class="spin" style="transform-origin:330px 240px"><path fill="currentColor" fill-rule="evenodd" transform="translate(160.0 70.0) scale(3.4)" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></g><g class="spin-r g2" style="transform-origin:118px 118px"><path fill="currentColor" fill-rule="evenodd" transform="translate(23.0 23.0) scale(1.9)" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></g><g class="spin-r" style="transform-origin:470px 420px"><path fill="#16161a" fill-rule="evenodd" transform="translate(395.0 345.0) scale(1.5)" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></g></svg>
+</div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-body wrap">
+    <div class="hero-content">
+      <div data-hero-fade style="--d:150ms"><span data-i18n="hero.eyebrow" class="eyebrow">Indie App-Studio · Android</span></div>
+      <h1 class="h-display"><span data-i18n="hero.h1" data-split="hero">Apps &amp; Games, gebaut im <span class="hl">Labor.</span></span></h1>
+      <p data-i18n="hero.lead" class="lead" data-hero-fade style="--d:700ms">LPLABS entwickelt Android-Apps und Spiele mit Liebe zum Detail – vom digitalen Serviceheft bis zur eigenen Autofabrik in der Hosentasche.</p>
+      <div class="hero-cta" data-hero-fade style="--d:850ms">
+        <a class="btn btn-primary" href="#apps" data-magnetic><span data-i18n="btn.explore">Unsere Apps entdecken</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#roadmap" data-magnetic><span data-i18n="btn.roadmap">Zur Roadmap</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hud hud-bl" data-hero-fade style="--d:1100ms"><span class="scroll-line"></span><span data-i18n="hud.scroll">Scrollen</span></div>
+  <div class="hud hud-br" data-hero-fade style="--d:1200ms">
+    <div class="hud-panel">
+      <div class="row"><span><span data-i18n="hud.status">Lab-Status</span></span><b><span data-i18n="hud.online">Online</span></b></div>
+      <div class="row"><span><span data-i18n="hud.live">Live</span></span><b>01</b></div>
+      <div class="row"><span><span data-i18n="hud.test">Im Test</span></span><b>02</b></div>
+      <div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on blink"></i><i></i><i></i></div>
+    </div>
+    <span class="hud-hint"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg><span data-i18n="hud.hint">Zahnräder antippen</span></span>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-group" style="display:flex"><span class="ticker-item"><span data-i18n="tick.android">Android</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span><span class="ticker-item"><span data-i18n="tick.indie">Indie-Studio</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span><span class="ticker-item"><span data-i18n="tick.oily"><b>Oily</b> – live</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span><span class="ticker-item"><span data-i18n="tick.clicky"><b>Clicky Piston</b> – bald</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span><span class="ticker-item"><span data-i18n="tick.merge"><b>Merge Garden</b> – bald</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span><span class="ticker-item"><span data-i18n="tick.made">Made in Genthin</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span><span class="ticker-item"><span data-i18n="tick.track">Kein Tracking</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg></span></div></div></div>
+
+<section class="section" style="padding-bottom:0">
+  <div class="wrap"><div class="stats"><div class="stat" data-reveal style="--i:0"><div class="stat-num"><span data-count="3">0</span></div><div data-i18n="stat.apps" class="stat-label">Apps &amp; Spiele</div></div><div class="stat" data-reveal style="--i:1"><div class="stat-num"><span data-count="1">0</span></div><div data-i18n="stat.live" class="stat-label">live im Play Store</div></div><div class="stat" data-reveal style="--i:2"><div class="stat-num"><span data-count="2">0</span></div><div data-i18n="stat.test" class="stat-label">aktuell im Test</div></div><div class="stat" data-reveal style="--i:3"><div class="stat-num"><span data-count="0">0</span></div><div data-i18n="stat.track" class="stat-label">Tracker auf dieser Website</div></div></div></div>
+</section>
+
+<section class="section" id="apps">
+  <div class="wrap">
+    <div class="section-head">
+      <div data-reveal><span data-i18n="apps.eyebrow" class="eyebrow">[01] Apps</span><h2 class="h2"><span data-i18n="apps.title">Unsere <span class="hl">Apps</span></span></h2></div>
+      <p data-i18n="apps.sub" data-reveal style="--i:1">Klicke für Details &amp; Downloads. Von nützlichen Werkzeugen bis zu Spielen für zwischendurch.</p>
+    </div>
+    <div class="apps-grid">
+<article class="card app-card wide" style="--accent:#ff8a3d;--i:0" data-tilt data-reveal data-href="apps/oily.html" data-cursor="Details">
+  <div class="app-bg" aria-hidden="true"></div>
+  <div class="app-visual">
+    <span class="orbit o2" aria-hidden="true"></span><span class="orbit o1" aria-hidden="true"></span>
+    <div class="app-icon" style="view-transition-name:icon-oily"><img src="assets/img/oily-512.webp" width="512" height="512" alt="AutoTracker &amp; Serviceheft-Oily Icon" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="app-body">
+    <div class="app-top"><span data-i18n="oily.kicker" class="app-kicker">Tools · Fahrzeug</span><span data-i18n="badge.live" class="badge badge-live">Live im Play Store</span></div>
+    <h3><a href="apps/oily.html" class="card-link">AutoTracker &amp; Serviceheft-Oily</a></h3>
+    <p data-i18n="oily.tagline" style="color:var(--text);font-weight:600;margin-bottom:.4rem">Unser smartes Wartungstagebuch</p>
+    <p data-i18n="oily.teaser">Behalten Sie den vollen Überblick über Ihre Auto-Wartungseinträge. Protokollieren Sie Ölwechsel, Filtertausch, Reparaturen und anstehende TÜV-Termine unkompliziert direkt auf Ihrem Android-Smartphone.</p>
+    <div class="chips"><span data-i18n="oily.chip0" class="chip">Ölwechsel</span><span data-i18n="oily.chip1" class="chip">Erinnerungen</span><span data-i18n="oily.chip2" class="chip">TÜV-Termine</span><span data-i18n="oily.chip3" class="chip">Statistik</span></div>
+    <div class="app-actions">
+      <a class="btn btn-primary btn-sm" href="apps/oily.html" data-magnetic><span data-i18n="btn.details">Details ansehen</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=com.project.oily" target="_blank" rel="noopener" data-magnetic data-cursor="Play"><svg class="play-tri" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d07e" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2z"/><path fill="#ffc400" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#ff3d4f" d="M3.6 21.7 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .1-1.4-.4z"/><path fill="#2fa0ff" d="M3.6 2.3c.4-.5.9-.6 1.4-.4l11.8 6.7-3.4 3.4z"/></svg><span data-i18n="btn.store">Im Play Store herunterladen</span></a>
+    </div>
+  </div>
+</article>
+<article class="card app-card" style="--accent:#4c8dff;--i:1" data-tilt data-reveal data-href="apps/clicky-piston.html" data-cursor="Details">
+  <div class="app-bg" aria-hidden="true"></div>
+  <div class="app-visual">
+    <span class="orbit o2" aria-hidden="true"></span><span class="orbit o1" aria-hidden="true"></span>
+    <div class="app-icon" style="view-transition-name:icon-clicky-piston"><img src="assets/img/clicky-piston-512.webp" width="512" height="512" alt="Clicky Piston Icon" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="app-body">
+    <div class="app-top"><span data-i18n="clicky.kicker" class="app-kicker">Spiel · Idle-Clicker</span><span data-i18n="badge.soon" class="badge badge-soon">Bald verfügbar</span></div>
+    <h3><a href="apps/clicky-piston.html" class="card-link">Clicky Piston</a></h3>
+    <p data-i18n="clicky.tagline" style="color:var(--text);font-weight:600;margin-bottom:.4rem">Unser Idle-Clicker-Spiel</p>
+    <p data-i18n="clicky.teaser">Baue deine eigene Autofabrik: Tippe, produziere Autoteile, schalte neue Produktionslinien frei und lass deine Fabrik auch offline weiterlaufen. Für Android.</p>
+    <div class="chips"><span data-i18n="clicky.chip0" class="chip">6 Produktionslinien</span><span data-i18n="clicky.chip1" class="chip">Roboterarme</span><span data-i18n="clicky.chip2" class="chip">Offline-Fortschritt</span><span data-i18n="clicky.chip3" class="chip">Play Spiele</span></div>
+    <div class="app-actions">
+      <a class="btn btn-primary btn-sm" href="apps/clicky-piston.html" data-magnetic><span data-i18n="btn.details">Details ansehen</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=com.lplabs.autofactoryidle" target="_blank" rel="noopener" data-magnetic data-cursor="Play"><svg class="play-tri" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d07e" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2z"/><path fill="#ffc400" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#ff3d4f" d="M3.6 21.7 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .1-1.4-.4z"/><path fill="#2fa0ff" d="M3.6 2.3c.4-.5.9-.6 1.4-.4l11.8 6.7-3.4 3.4z"/></svg><span data-i18n="btn.tester">Im Play Store öffnen (nur Tester)</span></a>
+    </div>
+  </div>
+</article>
+<article class="card app-card" style="--accent:#ff6fa5;--i:2" data-tilt data-reveal data-href="apps/merge-garden.html" data-cursor="Details">
+  <div class="app-bg" aria-hidden="true"></div>
+  <div class="app-visual">
+    <span class="orbit o2" aria-hidden="true"></span><span class="orbit o1" aria-hidden="true"></span>
+    <div class="app-icon" style="view-transition-name:icon-merge-garden"><img src="assets/img/merge-garden-512.webp" width="512" height="512" alt="Merge Garden Icon" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="app-body">
+    <div class="app-top"><span data-i18n="merge.kicker" class="app-kicker">Spiel · Merge</span><span data-i18n="badge.soon" class="badge badge-soon">Bald verfügbar</span></div>
+    <h3><a href="apps/merge-garden.html" class="card-link">Merge Garden</a></h3>
+    <p data-i18n="merge.tagline" style="color:var(--text);font-weight:600;margin-bottom:.4rem">Unser Merge-Spiel</p>
+    <p data-i18n="merge.teaser">Merge Pflanzen &amp; Blüten, bediene schräge Kunden und bau deinen Laden aus! Lass aus kleinen Samen prächtige Blumen wachsen und mach aus deinem Blumenladen ein echtes Pflanzenparadies. Für Android.</p>
+    <div class="chips"><span data-i18n="merge.chip0" class="chip">Pflanzen mergen</span><span data-i18n="merge.chip1" class="chip">Schräge Kunden</span><span data-i18n="merge.chip2" class="chip">Laden ausbauen</span><span data-i18n="merge.chip3" class="chip">Kurze Runden</span></div>
+    <div class="app-actions">
+      <a class="btn btn-primary btn-sm" href="apps/merge-garden.html" data-magnetic><span data-i18n="btn.details">Details ansehen</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=de.lplabs.mergegarden" target="_blank" rel="noopener" data-magnetic data-cursor="Play"><svg class="play-tri" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d07e" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2z"/><path fill="#ffc400" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#ff3d4f" d="M3.6 21.7 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .1-1.4-.4z"/><path fill="#2fa0ff" d="M3.6 2.3c.4-.5.9-.6 1.4-.4l11.8 6.7-3.4 3.4z"/></svg><span data-i18n="btn.tester">Im Play Store öffnen (nur Tester)</span></a>
+    </div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="studio">
+  <div class="wrap">
+    <div class="studio-grid">
+      <div class="studio-side" data-reveal><span data-i18n="studio.eyebrow" class="eyebrow">[02] Studio</span><h2 class="h2"><span data-i18n="studio.title">Über <span class="hl">LPLABS</span></span></h2></div>
+      <div>
+        <p class="scrub" data-i18n="studio.text" data-split="scrub">LPLABS ist ein kleines Indie-Studio aus Genthin. Angefangen hat alles mit einer Frage aus dem eigenen Alltag: <span class="hl">Wann war eigentlich der letzte Ölwechsel?</span> Daraus wurde Oily – und aus der Freude am Bauen wurden Spiele. Unser Anspruch: Apps, die sich anfühlen wie von einem großen Team, mit Animationen, Sound und <span class="hl">Liebe zum Detail.</span></p>
+        <div class="principles"><div class="principle" data-reveal style="--i:0"><span class="num">01</span><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5h14V17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M5 10.5a7 7 0 0 1 14 0M8.5 4.5 7 2.5M15.5 4.5l1.5-2M9.5 7.5h.01M14.5 7.5h.01M3 11.5v4M21 11.5v4M9 19v2.5M15 19v2.5"/></svg></div><h3 data-i18n="pr.1.t">Android first</h3><p data-i18n="pr.1.d">Wir entwickeln gezielt für Android und den Google Play Store.</p></div><div class="principle" data-reveal style="--i:1"><span class="num">02</span><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.6 9 19 10.5 13.6 12 12 17.5 10.4 12 5 10.5 10.4 9z"/><path d="M18.5 16v4M16.5 18h4"/></svg></div><h3 data-i18n="pr.2.t">Liebe zum Detail</h3><p data-i18n="pr.2.d">Animationen, Sound und Feinschliff – auch in kleinen Apps.</p></div><div class="principle" data-reveal style="--i:2"><span class="num">03</span><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></div><h3 data-i18n="pr.3.t">Fair monetarisiert</h3><p data-i18n="pr.3.d">Belohnungsvideos nur, wenn du sie selbst startest. Käufe sicher über Google Play.</p></div><div class="principle" data-reveal style="--i:3"><span class="num">04</span><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div><h3 data-i18n="pr.4.t">Datensparsam</h3><p data-i18n="pr.4.d">Spielstände bleiben auf deinem Gerät. Auf dieser Website gibt es kein Tracking.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <div data-reveal><span data-i18n="rm.eyebrow" class="eyebrow">[03] Roadmap</span><h2 class="h2"><span data-i18n="rm.title">Was im <span class="hl">Labor</span> passiert</span></h2></div>
+      <p data-i18n="rm.sub" data-reveal style="--i:1">Vom ersten Release bis zur nächsten Idee – so sieht der Fahrplan aus.</p>
+    </div>
+    <div class="roadmap" id="roadmap-track"><div class="rm-line"><i></i></div><div class="rm-item" data-rm><div class="rm-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c4-2.5 6.5-6.5 6.5-11.5C13.5 3.5 9.5 6 7 10z"/><path d="M7 10H4l2.5-3.5H10M12 15v3l3.5-2.5V12M7.5 14.5c-1.8.5-3 2.4-3 5 2.6 0 4.5-1.2 5-3"/><circle cx="14" cy="8" r="1.4"/></svg></div><div class="rm-card" data-reveal><div class="top"><span data-i18n="rm.s.live" class="badge badge-live">Live</span><a href="apps/oily.html"><h3 data-i18n="rm.1.t">AutoTracker &amp; Serviceheft-Oily</h3></a></div><p data-i18n="rm.1.d">Wartungstagebuch fürs Auto – verfügbar im Google Play Store.</p></div></div><div class="rm-item" data-rm><div class="rm-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9.5V3"/><path d="M7.5 14h9"/><circle cx="10.5" cy="17" r=".8"/><circle cx="13.5" cy="16" r=".6"/></svg></div><div class="rm-card" data-reveal><div class="top"><span data-i18n="rm.s.test" class="badge badge-soon">Im Test</span><a href="apps/clicky-piston.html"><h3 data-i18n="rm.2.t">Clicky Piston</h3></a></div><p data-i18n="rm.2.d">Idle-Clicker mit eigener Autofabrik. Aktuell in der Testphase im Play Store.</p></div></div><div class="rm-item" data-rm><div class="rm-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9.5V3"/><path d="M7.5 14h9"/><circle cx="10.5" cy="17" r=".8"/><circle cx="13.5" cy="16" r=".6"/></svg></div><div class="rm-card" data-reveal><div class="top"><span data-i18n="rm.s.test" class="badge badge-soon">Im Test</span><a href="apps/merge-garden.html"><h3 data-i18n="rm.3.t">Merge Garden</h3></a></div><p data-i18n="rm.3.d">Merge-Spiel rund um deinen Blumenladen. Aktuell nur für Tester.</p></div></div><div class="rm-item" data-rm><div class="rm-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div class="rm-card" data-reveal><div class="top"><span data-i18n="rm.s.plan" class="badge badge-plan">Geplant</span><h3 data-i18n="rm.4.t">Öffentlicher Release</h3></div><p data-i18n="rm.4.d">Clicky Piston und Merge Garden kommen für alle in den Play Store.</p></div></div><div class="rm-item" data-rm><div class="rm-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.2 1 2V16.5h5V15.9c0-.8.4-1.6 1-2A6 6 0 0 0 12 3z"/></svg></div><div class="rm-card" data-reveal><div class="top"><span data-i18n="rm.s.plan" class="badge badge-plan">Geplant</span><h3 data-i18n="rm.5.t">Neue Ideen</h3></div><p data-i18n="rm.5.d">Das nächste Projekt entsteht bereits im Labor. Vorschläge? <a class="inline" href="#kontakt">Schreib uns!</a></p></div></div></div>
+  </div>
+</section>
+
+<section class="section" id="kontakt">
+  <div class="wrap">
+    <div class="cta-block" data-reveal="scale">
+      <svg class="cta-gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg><svg class="cta-gear small" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M89.00 50.00 L88.83 53.67 L97.49 57.01 L95.49 65.31 L86.26 64.36 L83.77 69.50 L81.79 72.59 L87.62 79.82 L81.74 86.01 L74.22 80.56 L69.50 83.77 L66.23 85.46 L67.67 94.63 L59.49 97.05 L55.70 88.58 L50.00 89.00 L46.33 88.83 L42.99 97.49 L34.69 95.49 L35.64 86.26 L30.50 83.77 L27.41 81.79 L20.18 87.62 L13.99 81.74 L19.44 74.22 L16.23 69.50 L14.54 66.23 L5.37 67.67 L2.95 59.49 L11.42 55.70 L11.00 50.00 L11.17 46.33 L2.51 42.99 L4.51 34.69 L13.74 35.64 L16.23 30.50 L18.21 27.41 L12.38 20.18 L18.26 13.99 L25.78 19.44 L30.50 16.23 L33.77 14.54 L32.33 5.37 L40.51 2.95 L44.30 11.42 L50.00 11.00 L53.67 11.17 L57.01 2.51 L65.31 4.51 L64.36 13.74 L69.50 16.23 L72.59 18.21 L79.82 12.38 L86.01 18.26 L80.56 25.78 L83.77 30.50 L85.46 33.77 L94.63 32.33 L97.05 40.51 L88.58 44.30Z M67.00 50 A17 17 0 1 0 33.00 50 A17 17 0 1 0 67.00 50Z"/></svg>
+      <span data-i18n="cta.eyebrow" class="eyebrow">[04] Kontakt</span>
+      <h2 data-i18n="cta.title" class="h2">Feedback, Ideen oder einen Bug gefunden?</h2>
+      <p data-i18n="cta.text">Wir lesen jede Nachricht. Schreib uns einfach eine Mail – egal ob Lob, Kritik oder Wunsch-Feature.</p>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="mailto:support@lplabs.de" data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>support@lplabs.de</a>
+        <button class="btn btn-line" type="button" data-copy="support@lplabs.de" data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span data-i18n="cta.copy">Adresse kopieren</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="wordmark" href="./">LPLABS<small>.de</small></a>
+        <p data-i18n="foot.claim">Indie App-Studio für Android. Apps &amp; Games mit Liebe zum Detail – gebaut in Genthin.</p>
+      </div>
+      <div><h4><span data-i18n="foot.apps">Apps</span></h4><ul><li><a href="apps/oily.html">AutoTracker &amp; Serviceheft-Oily</a></li><li><a href="apps/clicky-piston.html">Clicky Piston</a></li><li><a href="apps/merge-garden.html">Merge Garden</a></li></ul></div>
+      <div><h4><span data-i18n="foot.studio">Studio</span></h4><ul>
+        <li><a href="./#studio"><span data-i18n="nav.studio">Studio</span></a></li>
+        <li><a href="./#roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a></li>
+        <li><a href="./#kontakt"><span data-i18n="nav.kontakt">Kontakt</span></a></li>
+        <li><a href="mailto:support@lplabs.de">support@lplabs.de</a></li></ul></div>
+      <div><h4><span data-i18n="foot.legal">Rechtliches</span></h4><ul>
+        <li><a href="impressum.html"><span data-i18n="foot.imprint">Impressum</span></a></li>
+        <li><a href="datenschutz.html" data-privacy-link><span data-i18n="foot.privacy">Datenschutzerklärung</span></a></li></ul></div>
+    </div>
+    <div class="footer-mega" aria-hidden="true"><span>L</span><span>P</span><span>L</span><span>A</span><span>B</span><span>S</span></div>
+    <div class="footer-bottom"><span>&copy; 2026 LPLABS. All rights reserved.</span><span class="mono">MADE WITH ♥ IN GENTHIN · DE</span></div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span class="toast-text"></span></div>
 
 </body>
 </html>

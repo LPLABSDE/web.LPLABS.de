@@ -1,0 +1,1 @@
+Screenshots für diese App hier ablegen (z. B. 01.webp, 02.webp) und in apps/*.html im Attribut data-screens eintragen.

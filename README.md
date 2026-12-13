@@ -1,61 +1,75 @@
-# 🚗 AutoTracker & Serviceheft-Oily - Fahrzeug Wartungstagebuch
+# LPLABS.de – Website
 
-<div align="center">
+Statische Website von **LPLABS** (Indie App-Studio für Android), gehostet über GitHub Pages + Cloudflare.
+Reines HTML/CSS/JS – kein Framework, kein Build-Schritt nötig.
 
-[![Website](https://img.shields.io/badge/Website-online-brightgreen)](https://LPLABS.de)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![HTML5](https://img.shields.io/badge/HTML5-E34C26?logo=html5&logoColor=white)](https://www.w3.org/TR/html52/)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://www.w3.org/Style/CSS/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+**Live:** https://lplabs.de · **Kontakt:** support@lplabs.de
 
-Moderne Website für die Oily Android App
+## Features
 
-[Website](https://LPLABS.de) • [Play Store](https://play.google.com/store/apps/details?id=com.project.oily&pli=1) • [Datenschutz](https://LPLABS.de/datenschutz.html)
+- Dark-Design mit Logo-Gelb, Fonts selbst gehostet (DSGVO-freundlich, keine externen Requests)
+- 3D-Zahnräder im Hero (Three.js, reagiert auf Maus, Scrollen und Klick/Tippen)
+- Scroll-Animationen, Custom Cursor, Magnet-Buttons, 3D-Tilt-Karten, Lauftext, Zähler
+- Eigene Unterseite pro App mit interaktivem Handy-Mockup und Screenshot-Galerie
+- Deutsch/Englisch-Umschaltung (wird im Browser gemerkt)
+- Seitenübergreifende Übergänge (View Transitions), eigene 404-Seite
+- SEO: Meta-/OpenGraph-Tags, JSON-LD, `sitemap.xml`, `robots.txt`
+- Respektiert „Bewegung reduzieren“ des Systems
 
-</div>
+## Struktur
 
----
-
-## ✨ Features
-
-- 🎨 Modernes Glasmorphismus Design mit Animationen
-- 📱 Vollständig responsive (Desktop, Tablet, Mobile)
-- 🌍 Mehrsprachig (Deutsch & Englisch)
-- ⚡ Schnell & statisch (GitHub Pages)
-- 🎯 App Details Modal mit Play Store Integration
-- ♿ Accessible & WCAG konform
-
----
-
-## 🛠️ Tech Stack
-
-- **HTML5** – Semantisches Markup
-- **CSS3** – Glasmorphismus, Grid, Flexbox
-- **JavaScript** – Vanilla (keine Dependencies)
-- **Hosting** – GitHub Pages
-
-## 📱 Google Play Requirements
-
-Privacy Policy URL :
 ```
-https://LPLABS.de/datenschutz.html
+index.html              Startseite (Hero, Apps, Studio, Roadmap, Kontakt)
+apps/oily.html          App-Seite AutoTracker & Serviceheft-Oily
+apps/clicky-piston.html App-Seite Clicky Piston
+apps/merge-garden.html  App-Seite Merge Garden
+impressum.html          Impressum
+datenschutz.html        Datenschutzerklärung (DE) – URL für Google Play, nicht ändern!
+privacy.html            Privacy Policy (EN)
+404.html                Fehlerseite
+app-ads.txt             AdMob – muss im Root bleiben
+CNAME                   Domain für GitHub Pages
+assets/css/main.css     Komplettes Design
+assets/js/main.js       Alle Interaktionen
+assets/js/i18n.js       Englische Texte
+assets/js/hero-gears.js 3D-Zahnräder (gebündelt aus src/hero-gears.src.js)
+assets/img/             Icons (WebP), Favicons, OG-Bild, Screenshots
+fonts/                  Inter, Unbounded, JetBrains Mono (SIL OFL)
 ```
 
----
+## Häufige Änderungen
 
-## 📝 Lizenz
+**Screenshots hinzufügen**
+1. Bilder (Hochformat, ideal 1080×2340, WebP oder PNG) nach `assets/img/screens/<app>/` legen, z. B. `01.webp`.
+2. In der App-Seite (z. B. `apps/clicky-piston.html`) das Attribut ergänzen:
+   `data-screens="01.webp,02.webp,03.webp"`.
+   Ohne Einträge zeigt die Galerie Platzhalter.
 
-MIT License – siehe [LICENSE](LICENSE)
+**Texte ändern**
+- Deutsch steht direkt im HTML.
+- Englisch steht in `assets/js/i18n.js` unter demselben Schlüssel (`data-i18n="..."`).
 
----
+**App ist live (Badge „Bald verfügbar“ → „Live“)**
+- Auf der Startseite und der App-Seite `badge badge-soon` → `badge badge-live` setzen und den Text anpassen.
+- Button-Text „Im Play Store öffnen (nur Tester)“ → „Im Play Store herunterladen“ (`data-i18n="btn.store"`).
+- Hinweis `tester-note` auf der App-Seite entfernen.
 
-## 👨‍💻 Kontakt
+**Navigation/Footer** sind in jeder HTML-Datei enthalten – Änderungen dort in allen Dateien vornehmen.
 
-📧 support@LPLABS.de  
-🔗 [GitHub](https://github.com/LPLABSDE)
+## Lokal ansehen
 
-<div align="center">
+```bash
+python -m http.server 8000
+# dann http://localhost:8000 öffnen
+```
 
-Gebaut mit ❤️
+## 3D-Hero neu bauen (nur bei Änderungen an `src/hero-gears.src.js`)
 
-</div>
+```bash
+npm i three esbuild
+npx esbuild src/hero-gears.src.js --bundle --format=esm --minify --outfile=assets/js/hero-gears.js
+```
+
+## Lizenz
+
+Code: GPL-3.0 – siehe [LICENSE](LICENSE). Fonts: SIL Open Font License (siehe `fonts/`).
