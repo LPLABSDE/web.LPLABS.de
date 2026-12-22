@@ -22,7 +22,6 @@ Reines HTML/CSS/JS – kein Framework, kein Build-Schritt nötig.
 index.html              Startseite (Hero, Apps, Studio, Roadmap, Kontakt)
 apps/oily.html          App-Seite AutoTracker & Serviceheft-Oily
 apps/clicky-piston.html App-Seite Clicky Piston
-apps/merge-garden.html  App-Seite Merge Garden
 impressum.html          Impressum
 datenschutz.html        Datenschutzerklärung (DE) – URL für Google Play, nicht ändern!
 privacy.html            Privacy Policy (EN)
