@@ -147,7 +147,7 @@ html:not(.js) .intro, html.no-intro .intro { display: none; }
 .intro.done { clip-path: inset(0 0 100% 0); visibility: hidden; }
 .intro-inner { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
 .intro-gear { width: 64px; height: 64px; color: var(--yellow); animation: spin 1.6s linear infinite; }
-.intro-word { display: flex; overflow: hidden; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.03em; text-shadow: 3px 3px 0 var(--yellow); }
+.intro-word { display: flex; overflow: hidden; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.03em; text-shadow: 3px 3px 0 var(--yellow); padding: 0 .15em .08em; }
 .intro-word span { display: inline-block; transform: translateY(110%); animation: up .7s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 100ms); }
 .intro-bar { width: 160px; height: 2px; background: var(--line); overflow: hidden; border-radius: 2px; }
 .intro-bar i { display: block; height: 100%; width: 100%; background: var(--yellow); transform-origin: left; animation: load 1.1s var(--ease-in-out) forwards; }
