@@ -25,6 +25,8 @@ window.LP_I18N_EN = {
  "clicky.chip1": "Robot arms",
  "clicky.chip2": "Offline progress",
  "clicky.chip3": "Play Games",
+ "dungeon.kicker": "Game",
+ "dungeon.avail": "Available:",
  "clicky.kicker": "Game · Idle clicker",
  "badge.soon": "Coming soon",
  "clicky.tagline": "Our idle clicker game",
