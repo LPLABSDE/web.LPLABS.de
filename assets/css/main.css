@@ -354,10 +354,10 @@ html:not(.js) .intro, html.no-intro .intro { display: none; }
 .app-card.wide .orbit.o2 { width: 390px; height: 390px; }
 .orbit::after { content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 .orbit.o2::after { top: auto; bottom: -3px; width: 6px; height: 6px; background: #fff; box-shadow: 0 0 10px #fff; }
-/* Easter Egg: Sterne auf der aeusseren Bahn zaehlen die Karten hoch */
+/* Easter Egg: Punkte auf der aeusseren Bahn zaehlen die Karten hoch */
 .orbit.o2:has(.star)::after { display: none; }
-.orbit .star { position: absolute; inset: 0; transform: rotate(var(--a)); filter: drop-shadow(0 0 6px #ffd84d); }
-.orbit .star::after { content: ''; position: absolute; bottom: -10px; left: 50%; width: 20px; height: 20px; margin-left: -10px; background: #ffd84d; clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 91%, 50% 70%, 21% 91%, 31% 57%, 2% 35%, 38% 35%); animation: spin 4s linear infinite; }
+.orbit .star { position: absolute; inset: 0; transform: rotate(var(--a)); }
+.orbit .star::after { content: ''; position: absolute; bottom: -5px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 55%, #fff); box-shadow: 0 0 14px var(--accent); }
 @keyframes spinT { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .orbit.o1, .orbit.o2 { animation-name: spinT; }
 
