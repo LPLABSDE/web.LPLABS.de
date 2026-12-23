@@ -1,0 +1,16 @@
+# Fremde Inhalte und Lizenzen
+
+## 3D-Modelle (CC BY 4.0, kombiniert und stark verändert)
+
+- „BMW-3 Car Demo“ von Naveen Manja: https://sketchfab.com/3d-models/93fce305fc644254a20f01fda89abe97
+- „BMW M3 Sedan topaz blue car“ von stefrolland: https://sketchfab.com/3d-models/981462d1149b48628fc3d8d993a3f959
+
+Lizenz: https://creativecommons.org/licenses/by/4.0/deed.de (laut Angabe auf der Seite des jeweiligen Modells). Die Namensnennung muss erhalten bleiben.
+
+Änderungen: Teile kombiniert, Geometrie überarbeitet und vereinfacht, Embleme entfernt, Materialien, Felgen und Innenraum ergänzt.
+
+## Weitere
+
+- Umgebungen und Materialien: Poly Haven, CC0
+- Schriften: Barlow und Arimo, SIL Open Font License 1.1
+- three.js, three-mesh-bvh, meshoptimizer: MIT
